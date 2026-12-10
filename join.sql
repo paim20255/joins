@@ -40,3 +40,8 @@ order by UnitPrice desc
  5.List the order id, ship name, ship address, and shipping company name of every
 order that shipped to Germany.
  */
+ SELECT OrderID, ShipName, ShipAddress, CompanyName, ShipCountry
+ from orders
+ join shippers on orders.ShipVia = shippers.ShipperID
+ where ShipCountry = 'Germany';
+
