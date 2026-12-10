@@ -4,4 +4,17 @@ Order by category name and within that, by product name.
  */
  SELECT ProductID, ProductName, UnitPrice, CategoryName
  from products
- left join categories on products.CategoryID = categories.CategoryID;
+ join categories on products.CategoryID = categories.CategoryID;
+
+/*
+ 2.List the product id, product name, unit price and supplier name of all products
+that cost more than $75. Order by product name.
+ */
+SELECT ProductID, ProductName, UnitPrice, CompanyName
+from products
+join suppliers on products.SupplierID = suppliers.SupplierID
+where UnitPrice >= 75;
+
+/*
+ 3.
+ */
