@@ -22,7 +22,8 @@ of every product. Order by product name.
  SELECT ProductID, ProductName, UnitPrice,CategoryName,CompanyName
  from products
  join categories on products.CategoryID = categories.CategoryID
- join suppliers on products.SupplierID = suppliers.SupplierID;
+ join suppliers on products.SupplierID = suppliers.SupplierID
+ order by ProductName;
 
 /*
  4. What is the product name(s) and categories of the most expensive products?
@@ -43,5 +44,15 @@ order that shipped to Germany.
  SELECT OrderID, ShipName, ShipAddress, CompanyName, ShipCountry
  from orders
  join shippers on orders.ShipVia = shippers.ShipperID
- where ShipCountry = 'Germany';
+ where ShipCountry = 'Germany'
+ order by CompanyName;
 
+/*
+ 6. List the order id, order date, ship name, ship address of all orders that ordered
+"Sasquatch Ale".
+ */
+SELECT orders.OrderID, products.ProductID, ProductName, OrderDate, ShipName,ShipAddress
+from orders
+join `order details` on orders.OrderID = `order details`.OrderID
+join products on `order details`.ProductID = products.ProductID
+where ProductName = 'Sasquatch Ale';
