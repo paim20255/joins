@@ -32,5 +32,11 @@ query that joins products with categories.
  SELECT ProductName, CategoryName, UnitPrice
  from products
  join categories on products.CategoryID = categories.CategoryID
- where UnitPrice = (select max(UnitPrice)
-                    from products);
+order by UnitPrice desc
+ limit 5;
+
+
+/*
+ 5.List the order id, ship name, ship address, and shipping company name of every
+order that shipped to Germany.
+ */
