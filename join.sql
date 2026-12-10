@@ -16,5 +16,10 @@ join suppliers on products.SupplierID = suppliers.SupplierID
 where UnitPrice >= 75;
 
 /*
- 3.
+ 3.List the product id, product name, unit price, category name, and supplier name
+of every product. Order by product name.
  */
+ SELECT ProductID, ProductName, UnitPrice,CategoryName,CompanyName
+ from products
+ join categories on products.CategoryID = categories.CategoryID
+ join suppliers on products.SupplierID = suppliers.SupplierID;
